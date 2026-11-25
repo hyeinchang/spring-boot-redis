@@ -6,6 +6,9 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 
+import java.util.Optional;
+import java.util.concurrent.TimeUnit;
+
 @Service
 @Slf4j
 public class CacheService {
@@ -15,12 +18,12 @@ public class CacheService {
     @Autowired
     public CacheService(RedisTemplate<String, Object> redisTemplate, ObjectMapper objectMapper) {
         this.redisTemplate = redisTemplate;
-        this.objectMapper = objectMapper
+        this.objectMapper = objectMapper;
     }
 
     public void cacheData(String key, Object data, long timeoutSecond) {
         try {
-            redisTemplate.opsForValue().set(key, data, timeoutSecond, TimeUnit.SECOND);
+            redisTemplate.opsForValue().set(key, data, timeoutSecond, TimeUnit.SECONDS);
             log.info("Data cached data: {}", key);
         } catch (Exception e) {
             throw new RuntimeException("Cache operation failed", e);

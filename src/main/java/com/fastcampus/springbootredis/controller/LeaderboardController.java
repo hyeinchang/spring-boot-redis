@@ -1,5 +1,6 @@
 package com.fastcampus.springbootredis.controller;
 
+import com.fastcampus.springbootredis.service.LeaderboardService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -27,8 +28,8 @@ public class LeaderboardController {
     }
 
     @GetMapping("/top/{count}")
-    public ResponseEntity<List<String>> getTopPlayers(@PathVariable int count) {
-        return ResponseEntity.ok(leaderboardService.getTopPlayers(count));
+    public ResponseEntity<List<String>> getTopPlayer(@PathVariable int count) {
+        return ResponseEntity.ok(leaderboardService.getTopPlayer(count));
     }
 
     @GetMapping("/rank/{userId}")
@@ -36,4 +37,5 @@ public class LeaderboardController {
         Long rank = leaderboardService.getUserRank(userId);
         return rank != null ? ResponseEntity.ok(rank + 1) : ResponseEntity.notFound().build();
     }
+
 }

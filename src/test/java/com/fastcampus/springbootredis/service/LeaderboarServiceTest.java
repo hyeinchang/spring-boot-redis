@@ -6,28 +6,27 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
-class LeaderboardServiceTest {
+public class LeaderboarServiceTest {
     @Autowired
     private LeaderboardService leaderboardService;
 
     @Test
     void leaderboardOperationsTest() {
         // Given
-        String userId = "user2";
+        String userId = "user1";
         double score = 100.0;
 
         // When
         leaderboardService.addScore(userId, score);
-        List<String> topPlayers = leaderboardService.getTopPlayers(1);
+        List<String> topPlayers = leaderboardService.getTopPlayer(1);
         Long rank = leaderboardService.getUserRank(userId);
 
         // Then
         assertFalse(topPlayers.isEmpty());
         assertEquals(userId, topPlayers.get(0));
-        assertEquals(0L, rank); // 첫 번째 순위 (0-based index)
+        assertEquals(0L, rank); // 첫 번째 순위 (0-based index))
     }
 }
